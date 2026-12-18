@@ -1,5 +1,10 @@
 [package]
 name = "cheesefetch"
+description = "Neofetch but for Cheese"
+license-file = "LICENSE"
+documentation = "https://github.com/sakg-dev/cheesefetch/blob/main/README.md"
+homepage = "https://github.com/sakg-dev/cheesefetch"
+repository = "https://github.com/sakg-dev/cheesefetch"
 version = "0.1.0"
 edition = "2024"
 
@@ -8,3 +13,4 @@ sysinfo="0.39.6"
 regex="1.13.1"
 colored = "3.1.1"
 terminal_size = "0.4.4"
+include_dir = "0.7.4"

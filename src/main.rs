@@ -2,15 +2,15 @@ use sysinfo::{
     System,
     Motherboard,
 };
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::time::{ SystemTime, UNIX_EPOCH };
 use std::process::{ Command, Stdio };
 use std::io::Write;
 use std::io;
 use std::str;
-use std::fs;
 use regex::Regex;
 use colored::Colorize;
 use terminal_size::{Width, Height, terminal_size};
+use include_dir::{ include_dir, Dir };
 
 struct Cpu {
     brand: String,
@@ -30,6 +30,7 @@ struct Info {
 }
 
 const GENERAL_TAG_REG:&str = r"[a-z:-]+";
+static ASCII_DIR: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/src/assets/ascii_arts");
 
 // TODO: many unused vars and functions (search UNUSED to see)
 
@@ -177,8 +178,7 @@ fn main() {
 }
 
 fn display_everything(infos:Vec<Info>) {
-    let ascii = fs::read_to_string("./assets/ascii_arts/simple_cheese.txt").unwrap();
-    let ascii_str = ascii.as_str();
+    let ascii_str = ASCII_DIR.get_file("simple_cheese.txt").unwrap().contents_utf8().unwrap();
     let (ascii_w, ascii_h) = get_ascii_size(ascii_str);
     let (infos_w, infos_h) = get_infos_size(&infos);
 
