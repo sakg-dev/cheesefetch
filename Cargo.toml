@@ -5,7 +5,7 @@ license-file = "LICENSE"
 documentation = "https://github.com/sakg-dev/cheesefetch/blob/main/README.md"
 homepage = "https://github.com/sakg-dev/cheesefetch"
 repository = "https://github.com/sakg-dev/cheesefetch"
-version = "0.1.1"
+version = "1.0.0"
 edition = "2024"
 
 [dependencies]
